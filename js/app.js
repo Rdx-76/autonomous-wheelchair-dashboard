@@ -85,6 +85,11 @@
     b.addEventListener('click',function(){ ask(b.getAttribute('data-q')); });
   });
 
+  document.getElementById('floatingAi').addEventListener('click',function(){
+    var col=document.querySelector('.chat-column');
+    col.classList.toggle('floating-open');
+    if(col.classList.contains('floating-open')) document.getElementById('chatInput').focus();
+  });
   update(false);
   addMsg('Hello, my friend. I am your wheelchair companion. Dataset is simulated at this stage. Ask me about your condition, medicine time, or just talk with me. How is your day going so far?','bot');
   companion.pending='day_check';
