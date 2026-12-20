@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Autonomous Wheelchair Dashboard — Group 2027.1.20</title>
 <meta name="description" content="AIUB capstone Group 2027.1.20 autonomous wheelchair dashboard with companion AI chat. Simulated data demo.">
-<link rel="stylesheet" href="css/styles.css?v=20261220b">
+<link rel="stylesheet" href="css/styles.css?v=20261220c">
 </head>
 <body>
 <header class="topbar">
@@ -73,10 +73,17 @@
     </article>
   </section>
 
-  <section class="column chat-column">
+  <section class="column chat-column" id="chatColumn" aria-hidden="true">
     <article class="panel chat-panel">
-      <h2>Companion AI Chat</h2>
+      <div class="chat-head">
+        <h2>Companion AI Chat</h2>
+        <button id="newChatBtn" type="button">+ New chat</button>
+      </div>
       <p class="muted">Chat in English, Bangla or Roman Bangla. Try the buttons or type your own question.</p>
+      <div class="chat-history-wrap">
+        <p class="history-label">Previous chats</p>
+        <div id="chatHistory" class="chat-history" aria-label="Previous chats"></div>
+      </div>
       <div class="chips">
         <button type="button" data-q="hi">hi</button>
         <button type="button" data-q="how is my condition">how is my condition</button>
@@ -96,13 +103,13 @@
   </section>
 </main>
 
-<button id="floatingAi" class="floating-ai" type="button" aria-label="Open AI chatbot">💬<span>AI Chat</span></button>
+<button id="floatingAi" class="floating-ai" type="button" aria-label="Open AI chatbot" aria-expanded="false" aria-controls="chatColumn">💬<span>AI Chat</span></button>
 <footer>
   <p>Group 2027.1.20 · Simulated data demo for faculty review · Screening only, not diagnosis · Emergency stop first, obstacle second</p>
 </footer>
 
-<script src="js/phrases.js"></script>
-<script src="js/companion.js"></script>
-<script src="js/app.js?v=20261220b"></script>
+<script src="js/phrases.js?v=20261220c"></script>
+<script src="js/companion.js?v=20261220c"></script>
+<script src="js/app.js?v=20261220c"></script>
 </body>
 </html>
